@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2f6f7">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'">
+<link rel="icon" href="data:,">
+<title>校园体测</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6f7;color:#142f40;font:16px/1.6 "Microsoft YaHei",system-ui,sans-serif;display:grid;min-height:100vh;min-height:100svh;place-items:center;padding:24px 16px}
+main{width:min(100%,430px)}
+h1{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 30px;font-size:28px;letter-spacing:1px}
+i{position:relative;width:42px;height:42px;background:#05695c;border-radius:13px}
+i:before,i:after{position:absolute;content:"";inset:5px 10px;border:2px solid #bdfbe3;border-radius:14px;transform:rotate(44deg)}
+i:after{inset:11px 16px;border-color:white}
+a{display:flex;align-items:center;gap:16px;text-decoration:none;background:white;color:inherit;border:1px solid #dce4e8;padding:24px 22px;border-radius:18px;margin:14px 0;box-shadow:0 5px 18px #142f4005}
+a:first-of-type{background:#05695c;color:white;border-color:#05695c}
+a:hover,a:focus-visible{outline:3px solid #76cbb9;outline-offset:3px}
+svg{height:36px;width:36px;flex-shrink:0;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+strong{display:block;font-size:21px}small{font-size:14px;color:#526b78}a:first-of-type small{color:#d8f9ed}
+a:after{content:"";width:9px;height:9px;border-right:2px solid;border-top:2px solid;transform:rotate(45deg);margin-left:auto;flex-shrink:0}
+p{text-align:center;font-size:13px;margin:24px 0 0;color:#576e7a}
+@media(max-width:350px){a{padding:20px 14px;gap:10px}}
+</style>
+</head>
+<body>
+<main>
+<h1><i aria-hidden="true"></i>校园体测</h1>
+<a href="./student.html">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM14 14h3v3h4v4M14 20h2M21 13v1"/></svg>
+<span><strong>学生端</strong><small>生成并保存个人体测码</small></span>
+</a>
+<a href="./teacher.html">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M7 13l3 3 7-7"/><rect x="7" y="2" width="10" height="4" rx="2"/></svg>
+<span><strong>教师端</strong><small>扫码登记学生，录入成绩</small></span>
+</a>
+<p>名单和成绩仅保存在当前浏览器，请及时导出。</p>
+</main>
+</body>
+</html>
