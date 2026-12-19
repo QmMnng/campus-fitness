@@ -1,42 +1,136 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f2f6f7">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'">
-<link rel="icon" href="data:,">
-<title>校园体测</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f2f6f7;color:#142f40;font:16px/1.6 "Microsoft YaHei",system-ui,sans-serif;display:grid;min-height:100vh;min-height:100svh;place-items:center;padding:24px 16px}
-main{width:min(100%,430px)}
-h1{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 30px;font-size:28px;letter-spacing:1px}
-i{position:relative;width:42px;height:42px;background:#05695c;border-radius:13px}
-i:before,i:after{position:absolute;content:"";inset:5px 10px;border:2px solid #bdfbe3;border-radius:14px;transform:rotate(44deg)}
-i:after{inset:11px 16px;border-color:white}
-a{display:flex;align-items:center;gap:16px;text-decoration:none;background:white;color:inherit;border:1px solid #dce4e8;padding:24px 22px;border-radius:18px;margin:14px 0;box-shadow:0 5px 18px #142f4005}
-a:first-of-type{background:#05695c;color:white;border-color:#05695c}
-a:hover,a:focus-visible{outline:3px solid #76cbb9;outline-offset:3px}
-svg{height:36px;width:36px;flex-shrink:0;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
-strong{display:block;font-size:21px}small{font-size:14px;color:#526b78}a:first-of-type small{color:#d8f9ed}
-a:after{content:"";width:9px;height:9px;border-right:2px solid;border-top:2px solid;transform:rotate(45deg);margin-left:auto;flex-shrink:0}
-p{text-align:center;font-size:13px;margin:24px 0 0;color:#576e7a}
-@media(max-width:350px){a{padding:20px 14px;gap:10px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05695c">
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
+  <title>首页 · 校园体测扫码工具</title>
+  <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-<main>
-<h1><i aria-hidden="true"></i>校园体测</h1>
-<a href="./student.html">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM14 14h3v3h4v4M14 20h2M21 13v1"/></svg>
-<span><strong>学生端</strong><small>生成并保存个人体测码</small></span>
-</a>
-<a href="./teacher.html">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M7 13l3 3 7-7"/><rect x="7" y="2" width="10" height="4" rx="2"/></svg>
-<span><strong>教师端</strong><small>扫码登记学生，录入成绩</small></span>
-</a>
-<p>名单和成绩仅保存在当前浏览器，请及时导出。</p>
-</main>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="./index.html">
+        <img src="./assets/logo.svg" alt="校园体测标志">
+        <span>校园体测扫码工具</span>
+      </a>
+      <nav aria-label="主导航">
+        <ul class="nav-links">
+          <li><a href="./index.html" aria-current="page">首页</a></li>
+          <li><a href="./student.html">生成体测码</a></li>
+          <li><a href="./teacher.html">登记与录入</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-label="工具简介">
+      <div>
+        <span class="hero-tag">纯静态 · 本地离线 · 无需登录</span>
+        <h1>校园体测扫码登记与成绩录入</h1>
+        <p>一次生成个人二维码，现场扫码或导入码图完成人员登记、成绩录入，支持 JSON / CSV 名单导入导出与成绩 CSV 导出，数据仅保存于当前浏览器。</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="./student.html">生成体测码</a>
+          <a class="btn btn-outline" href="./teacher.html">进入登记与录入</a>
+        </div>
+      </div>
+      <div class="hero-stats" aria-label="本机数据统计">
+        <div class="stat-tile">
+          <strong id="statProjects">11</strong>
+          <span>通用体测项目</span>
+        </div>
+        <div class="stat-tile">
+          <strong id="statStudent">未生成</strong>
+          <span>本机个人码</span>
+        </div>
+        <div class="stat-tile">
+          <strong id="statRoster">0</strong>
+          <span>本场已登记</span>
+        </div>
+        <div class="stat-tile">
+          <strong id="statScores">0</strong>
+          <span>已录成绩条数</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="功能入口">
+      <div class="entry-grid">
+        <a class="card entry-card" href="./student.html">
+          <div class="entry-icon" aria-hidden="true">码</div>
+          <div class="entry-body">
+            <h3>生成体测码</h3>
+            <p>输入姓名与学号/编号（含二次核对），生成带文字标签的二维码 PNG，支持保存、打印及本机自动记忆。</p>
+            <span class="entry-more">前往生成 →</span>
+          </div>
+        </a>
+        <a class="card entry-card" href="./teacher.html">
+          <div class="entry-icon" aria-hidden="true">录</div>
+          <div class="entry-body">
+            <h3>登记与录入</h3>
+            <p>无需登录直接开始：支持摄像头连续扫码、多码图识别、手动补录、名单 JSON/CSV 导入导出与成绩导出 CSV。</p>
+            <span class="entry-more">立即使用 →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" aria-label="使用步骤">
+      <ol class="step-list">
+        <li>
+          <strong>生成个人码</strong>
+          <p>填写姓名与编号保存图片，各项目共用一码。</p>
+        </li>
+        <li>
+          <strong>扫码登记名单</strong>
+          <p>连续扫码、传图或导入 JSON/CSV 建立名单。</p>
+        </li>
+        <li>
+          <strong>录分并导出</strong>
+          <p>按项目扫码核对录入，结束后一键导出 CSV。</p>
+        </li>
+      </ol>
+    </section>
+
+    <details class="section card fold-card" aria-labelledby="tableTitle">
+      <summary id="tableTitle">支持项目与录入格式（11 项）</summary>
+      <div class="table-wrap m-cards">
+        <table>
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>项目名称</th>
+              <th>单位</th>
+              <th>录入范围与精度</th>
+              <th>输入示例</th>
+            </tr>
+          </thead>
+          <tbody id="homeProjectBody"></tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="section card fold-card" aria-label="本地运行与隐私说明">
+      <summary>本地运行与隐私说明</summary>
+      <ul class="plain-list">
+        <li>本项目为纯静态前端工具，不依赖任何后端服务器，所有数据仅保存在当前浏览器的 <code>localStorage</code> 中。</li>
+        <li>双击 <code>index.html</code> 即可生成二维码、上传码图识别及导入导出；手机或电脑实时调用摄像头需在 <code>https://</code> 或 <code>http://localhost</code> 下打开。</li>
+        <li>二维码采用 <code>FIT1|编号|Base64(姓名)</code> 编码，不含加密，请勿公开转发；录分模式下界面默认遮蔽编号中间位以减少误拍泄露。</li>
+      </ul>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>校园体测扫码工具 · 纯静态本地版</div>
+      <div>数据仅存当前浏览器，结束前请导出备份</div>
+    </div>
+  </footer>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/common.js"></script>
+  <script src="./js/home.js"></script>
 </body>
 </html>
